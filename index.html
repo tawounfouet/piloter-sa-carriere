@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Piloter Sa Carrière : un espace pour comprendre son parcours, développer ses compétences et préparer ses prochaines décisions professionnelles.">
+  <meta name="theme-color" content="#153a32">
+  <title>PSC | Piloter Sa Carrière</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#accueil" aria-label="PSC, accueil"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brandtext">psc<span>.</span><small>Piloter Sa Carrière</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+      <nav id="navigation" aria-label="Navigation principale">
+        <a href="#vision">La vision</a><a href="#outils">Les outils</a><a href="#methode">La méthode</a><a href="#faq">FAQ</a>
+        <a class="button button-dark nav-cta" href="#diagnostic">Explorer mon parcours <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> Votre carrière, votre cap</div>
+          <h1>Ne subissez plus votre carrière.<br><em>Pilotez-la.</em></h1>
+          <p>Comprenez votre parcours, identifiez vos compétences et transformez vos ambitions professionnelles en actions concrètes.</p>
+          <div class="hero-actions"><a class="button button-dark" href="#diagnostic">Construire mon cap <span aria-hidden="true">↗</span></a><a class="button button-quiet" href="#outils">Découvrir PSC <span aria-hidden="true">↓</span></a></div>
+          <p class="note"><span aria-hidden="true">✓</span> Un premier aperçu, sans inscription.</p>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-bg"></div>
+          <div class="dashboard" aria-label="Aperçu interactif du futur cockpit PSC">
+            <div class="dash-top"><div class="dash-brand"><span class="mini-mark">◢</span> psc.</div><div class="demo-label"><span class="status-dot"></span> Démonstration</div></div>
+            <div class="dash-body">
+              <aside class="dash-sidebar" aria-label="Vue du cockpit">
+                <button class="dash-tab active" data-tab="overview" aria-pressed="true"><span>◫</span> Vue d’ensemble</button>
+                <button class="dash-tab" data-tab="skills" aria-pressed="false"><span>▤</span> Compétences</button>
+                <button class="dash-tab" data-tab="goals" aria-pressed="false"><span>◎</span> Objectifs</button>
+                <button class="dash-tab" data-tab="opportunities" aria-pressed="false"><span>↗</span> Opportunités</button>
+                <p>Exemple fictif</p>
+              </aside>
+              <div class="dash-main" id="dashboard-panel" aria-live="polite">
+                <div class="dash-heading"><div><small>MON ESPACE</small><h2>Mon cap professionnel</h2></div><span class="avatar">A</span></div>
+                <div class="dash-metrics"><article><small>Compétences</small><strong>12</strong><span>documentées</span></article><article><small>Objectifs</small><strong>3</strong><span>en cours</span></article></div>
+                <div class="dash-card"><div class="dash-card-title"><b>Mes prochaines étapes</b><span>2 / 4</span></div><div class="progress"><div style="width:50%"></div></div><ul class="dash-list"><li><span class="check done">✓</span> Clarifier mon projet</li><li><span class="check done">✓</span> Cartographier mes acquis</li><li><span class="check"></span> Identifier mes écarts</li><li><span class="check"></span> Planifier ma progression</li></ul></div>
+              </div>
+            </div>
+          </div>
+          <div class="visual-caption"><span class="status-dot"></span> Un cockpit de carrière, pensé autour de vous.</div>
+        </div>
+      </div>
+      <div class="container audience-bar"><span>Pour chaque étape de la vie professionnelle</span><div><span>Études & premier emploi</span><span>Évolution</span><span>Reconversion</span><span>Recherche d'emploi</span></div></div>
+    </section>
+    <section class="section vision" id="vision">
+      <div class="container"><div class="section-head split"><div><div class="kicker">LA VISION</div><h2>Une carrière se construit.<br>Elle ne se résume pas à un CV.</h2></div><p>PSC propose de réunir votre histoire professionnelle, vos capacités, vos aspirations et vos décisions dans un espace cohérent, pour vous aider à avancer avec méthode.</p></div>
+        <div class="principles">
+          <article><span class="icon-tile" aria-hidden="true">◈</span><h3>Comprendre</h3><p>Faire le point sur ce que vous avez vécu, appris et accompli.</p></article>
+          <article><span class="icon-tile" aria-hidden="true">◎</span><h3>Choisir</h3><p>Explorer des trajectoires possibles et définir des priorités réalistes.</p></article>
+          <article><span class="icon-tile" aria-hidden="true">↗</span><h3>Agir</h3><p>Structurer les prochaines étapes et suivre votre progression dans le temps.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section tools" id="outils">
+      <div class="container"><div class="section-head"><div class="kicker">LE COCKPIT PSC</div><h2>Toute votre trajectoire, au même endroit.</h2><p>Les briques envisagées pour le produit, à découvrir progressivement.</p></div>
+      <div class="tool-grid">
+        <article class="feature feature-large"><div class="feature-copy"><span class="icon-tile">◫</span><h3>Mon parcours</h3><p>Reliez expériences, formations, projets, diplômes et réalisations dans une chronologie personnelle.</p></div><div class="timeline-preview" aria-label="Exemple de chronologie"><div><i></i><span><b>Expérience professionnelle</b><small>Mon poste actuel</small></span><span>2026</span></div><div><i></i><span><b>Projet personnel</b><small>Nouvelle compétence</small></span><span>2025</span></div><div><i></i><span><b>Formation</b><small>Diplôme obtenu</small></span><span>2024</span></div></div></article>
+        <article class="feature"><span class="icon-tile">▤</span><h3>Mes compétences</h3><p>Constituez un portefeuille de savoirs, savoir-faire et preuves d’acquisition.</p><div class="skill-preview"><span>Expertise métier</span><div class="progress"><div style="width:80%"></div></div><span>Compétences transversales</span><div class="progress"><div style="width:58%"></div></div></div></article>
+        <article class="feature"><span class="icon-tile">◎</span><h3>Mes objectifs</h3><p>Transformez vos intentions en étapes concrètes et mesurables.</p><div class="mini-panel"><span class="check done">✓</span><span>Définir mon prochain objectif</span></div></article>
+        <article class="feature"><span class="icon-tile">↗</span><h3>Mes opportunités</h3><p>Explorez métiers, candidatures, formations et pistes d'évolution.</p><div class="mini-panel"><span class="tag">À explorer</span><span>Nouvelle trajectoire</span></div></article>
+        <article class="feature"><span class="icon-tile">▧</span><h3>Mes documents</h3><p>Organisez les éléments utiles à votre parcours : CV, attestations et réalisations.</p><div class="mini-panel"><span>▤</span><span>Portefeuille professionnel</span></div></article>
+      </div></div>
+    </section>
+    <section class="section method" id="methode">
+      <div class="container method-grid"><div><div class="kicker">LA MÉTHODE</div><h2>Un cap clair.<br>Des étapes concrètes.</h2><p>Quel que soit votre point de départ, avancez à votre rythme.</p><a class="button button-light" href="#diagnostic">Définir mon point de départ <span>↗</span></a></div><ol class="steps"><li><span>01</span><div><h3>Faire le point</h3><p>Identifier vos expériences, acquis et aspirations.</p></div></li><li><span>02</span><div><h3>Définir une direction</h3><p>Comparer vos options et préciser votre prochain objectif.</p></div></li><li><span>03</span><div><h3>Construire un plan</h3><p>Décomposer votre objectif en actions accessibles.</p></div></li><li><span>04</span><div><h3>Ajuster votre trajectoire</h3><p>Revenir sur vos choix et vos résultats au fil du temps.</p></div></li></ol></div>
+    </section>
+    <section class="section diagnostic" id="diagnostic">
+      <div class="container diagnostic-grid"><div><div class="kicker">À VOUS DE JOUER</div><h2>Quel est votre prochain cap ?</h2><p>Choisissez votre objectif actuel. PSC vous propose trois premières actions pour commencer à avancer.</p><div class="privacy-note"><span>◈</span><p>Aucune donnée n'est envoyée à un serveur dans cette démonstration.</p></div></div>
+      <div class="diagnostic-card"><form id="goal-form"><fieldset><legend>Je souhaite...</legend><div class="options">
+        <label><input type="radio" name="goal" value="emploi" required><span><b>Trouver un emploi</b><small>Préparer ma recherche et mes candidatures</small></span></label>
+        <label><input type="radio" name="goal" value="evolution"><span><b>Évoluer dans mon métier</b><small>Identifier les compétences à développer</small></span></label>
+        <label><input type="radio" name="goal" value="reconversion"><span><b>Changer de voie</b><small>Explorer une reconversion professionnelle</small></span></label>
+        <label><input type="radio" name="goal" value="clarte"><span><b>Clarifier ma trajectoire</b><small>Faire le point et trouver une direction</small></span></label>
+      </div></fieldset><button type="submit" class="button button-dark full">Voir mes premières actions <span>→</span></button></form>
+      <div id="goal-result" hidden tabindex="-1" aria-live="polite"><div class="kicker">MON PREMIER PLAN</div><h3 id="result-title"></h3><ul id="result-actions"></ul><div class="result-footer"><button id="export" class="button button-dark" type="button">Télécharger le plan ↓</button><button id="reset" class="button button-quiet" type="button">Modifier mon choix</button></div></div>
+      </div></div>
+    </section>
+    <section class="section faq" id="faq"><div class="container faq-grid"><div><div class="kicker">QUESTIONS FRÉQUENTES</div><h2>En savoir plus sur PSC.</h2></div><div>
+      <details><summary>Qu’est-ce que Piloter Sa Carrière ?</summary><p>PSC est un projet d'espace personnel pour structurer et piloter une trajectoire professionnelle. Son ambition est d'associer parcours, compétences, objectifs et actions.</p></details>
+      <details><summary>À qui s’adresse PSC ?</summary><p>Aux étudiants, jeunes diplômés, professionnels en activité, personnes en recherche d'emploi ou en reconversion.</p></details>
+      <details><summary>PSC remplace-t-il un conseiller en carrière ?</summary><p>Non. L'outil a vocation à soutenir la réflexion, l'organisation et le passage à l'action, en complément d'un accompagnement humain si nécessaire.</p></details>
+      <details><summary>Puis-je déjà utiliser toutes les fonctionnalités ?</summary><p>Cette page est un prototype de site vitrine. Le cockpit présenté utilise des données fictives et le premier plan proposé est une démonstration locale, sans compte utilisateur.</p></details>
+    </div></div></section>
+  </main>
+  <footer><div class="container footer-main"><div><a class="brand" href="#accueil"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brandtext">psc<span>.</span><small>Piloter Sa Carrière</small></span></a><p>Comprendre. Choisir. Agir.</p></div><div class="footer-links"><a href="#vision">Vision</a><a href="#outils">Outils</a><a href="#methode">Méthode</a><a href="#diagnostic">Démonstration</a></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> PSC · Prototype de site vitrine</span><a href="#accueil">Retour en haut ↑</a></div></footer>
+</body>
+</html>
