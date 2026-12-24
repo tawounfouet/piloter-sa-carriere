@@ -75,3 +75,75 @@ document.querySelector("#export").addEventListener("click", () => {
   document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 document.querySelector("#year").textContent = String(new Date().getFullYear());
+
+// Lecture et navigation : indicateur de progression, en-tête et section active.
+const header = document.querySelector(".header");
+const readingProgress = document.querySelector(".scroll-progress");
+const sectionLinks = Array.from(nav.querySelectorAll('a[href^="#"]:not(.nav-cta)'));
+const sectionTargets = sectionLinks.map(link => ({
+  link,
+  section: document.getElementById(link.getAttribute("href").slice(1))
+})).filter(item => item.section);
+let framePending = false;
+function refreshReadingState() {
+  const root = document.documentElement;
+  const scrollY = window.scrollY || root.scrollTop;
+  const maxScroll = Math.max(1, root.scrollHeight - window.innerHeight);
+  readingProgress.style.width = Math.min(100, Math.max(0, 100 * scrollY / maxScroll)) + "%";
+  header.classList.toggle("scrolled", scrollY > 24);
+  let current = null;
+  const threshold = Math.min(180, window.innerHeight * 0.3);
+  for (const item of sectionTargets) {
+    const rect = item.section.getBoundingClientRect();
+    if (rect.top <= threshold && rect.bottom > threshold) current = item;
+  }
+  for (const item of sectionTargets) {
+    if (item === current) item.link.setAttribute("aria-current", "location");
+    else item.link.removeAttribute("aria-current");
+  }
+  framePending = false;
+}
+function scheduleReadingState() {
+  if (framePending) return;
+  framePending = true;
+  window.requestAnimationFrame(refreshReadingState);
+}
+window.addEventListener("scroll", scheduleReadingState, { passive: true });
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 960) closeMenu();
+  scheduleReadingState();
+});
+refreshReadingState();
+
+// Ressources : filtres accessibles, contenu natif toujours présent sans JS.
+const filters = Array.from(document.querySelectorAll(".filter"));
+const resources = Array.from(document.querySelectorAll(".resource-card"));
+const resourceCount = document.querySelector("#resource-count");
+function filterResources(selected) {
+  let visible = 0;
+  for (const button of filters) {
+    const active = selected === button.dataset.filter;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+  for (const card of resources) {
+    const matches = selected === "all" || card.dataset.category === selected;
+    card.hidden = !matches;
+    if (matches) visible++;
+  }
+  resourceCount.textContent = visible + (visible === 1 ? " fiche pratique" : " fiches pratiques");
+  scheduleReadingState();
+}
+for (const filter of filters) {
+  filter.addEventListener("click", () => filterResources(filter.dataset.filter));
+}
+
+// FAQ : une seule réponse ouverte, avec les éléments HTML natifs.
+const faqItems = Array.from(document.querySelectorAll("#faq details"));
+for (const item of faqItems) {
+  item.addEventListener("toggle", () => {
+    if (!item.open) return;
+    for (const other of faqItems) if (other !== item) other.open = false;
+    scheduleReadingState();
+  });
+}
